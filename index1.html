@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MachinEdge Advisory | Industrial Machine Procurement</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --iron:#0d0d10;--forge:#161619;--steel:#1e1e24;--plate:#252530;
+  --chrome:#9aa0b0;--silver:#c8cdd8;--white:#eef0f4;
+  --amber:#e8a020;--accent:#f0a830;--gold:#d4960a;
+  --border:rgba(200,205,216,0.1);--border2:rgba(200,205,216,0.06);
+  --font-head:'Bebas Neue',sans-serif;
+  --font-ui:'Rajdhani',sans-serif;
+  --font-mono:'Share Tech Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--iron);color:var(--white);font-family:var(--font-ui);overflow-x:hidden;cursor:crosshair}
+
+.cursor{position:fixed;width:8px;height:8px;background:var(--accent);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+.cursor-ring{position:fixed;width:28px;height:28px;border:1px solid rgba(240,168,48,0.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;background:rgba(13,13,16,0.95);border-bottom:1px solid var(--border);backdrop-filter:blur(20px)}
+.logo{font-family:var(--font-head);font-size:1.8rem;letter-spacing:.06em;color:var(--white);text-decoration:none}
+.logo em{color:var(--accent);font-style:normal}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:var(--font-ui);font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--chrome);transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{font-family:var(--font-ui);font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.5rem 1.4rem;border:1px solid var(--accent);color:var(--accent);text-decoration:none;transition:all .2s}
+.nav-cta:hover{background:var(--accent);color:var(--iron)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:7rem 5% 4rem;overflow:hidden}
+.hero-bg-img{position:absolute;inset:0;z-index:0;background:url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=1800&q=80') center/cover no-repeat}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(13,13,16,0.97) 45%,rgba(13,13,16,0.35) 100%),linear-gradient(to top,rgba(13,13,16,0.9) 0%,transparent 60%)}
+
+/* GEAR SVGs */
+.gear-deco{position:absolute;z-index:2;opacity:.13;animation:spin linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+.gear-deco.g1{right:4%;top:8%;width:300px;height:300px;animation-duration:50s}
+.gear-deco.g2{right:20%;top:32%;width:170px;height:170px;animation:spinr 28s linear infinite}
+.gear-deco.g3{right:1%;bottom:18%;width:130px;height:130px;animation-duration:35s}
+
+/* crosshair corners */
+.cdeco{position:absolute;width:50px;height:50px;z-index:3;opacity:.45}
+.cdeco.tl{top:76px;left:5%}.cdeco.tr{top:76px;right:5%}.cdeco.bl{bottom:36px;left:5%}.cdeco.br{bottom:36px;right:5%}
+.cdeco::before,.cdeco::after{content:'';position:absolute;background:var(--accent)}
+.cdeco.tl::before{top:0;left:0;width:16px;height:1px}.cdeco.tl::after{top:0;left:0;width:1px;height:16px}
+.cdeco.tr::before{top:0;right:0;width:16px;height:1px}.cdeco.tr::after{top:0;right:0;width:1px;height:16px}
+.cdeco.bl::before{bottom:0;left:0;width:16px;height:1px}.cdeco.bl::after{bottom:0;left:0;width:1px;height:16px}
+.cdeco.br::before{bottom:0;right:0;width:16px;height:1px}.cdeco.br::after{bottom:0;right:0;width:1px;height:16px}
+
+.hero-content{position:relative;z-index:4;max-width:680px}
+.hero-eyebrow{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);letter-spacing:.2em;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--font-head);font-size:clamp(4rem,10vw,9rem);line-height:.92;letter-spacing:.02em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1 .acc{color:var(--accent);display:block}
+.hero-desc{font-size:1rem;font-weight:400;color:var(--chrome);max-width:400px;line-height:1.7;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-gold{background:var(--accent);color:var(--iron);padding:.85rem 2.2rem;font-family:var(--font-ui);font-size:.85rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.btn-gold:hover{background:#f5b432;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--silver);padding:.85rem 2.2rem;font-family:var(--font-ui);font-size:.85rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(200,205,216,0.25);cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:3rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat-n{font-family:var(--font-head);font-size:3rem;color:var(--accent);line-height:1}
+.stat-l{font-family:var(--font-mono);font-size:.63rem;color:var(--chrome);letter-spacing:.13em;margin-top:.2rem}
+
+/* MARQUEE */
+.mq-wrap{background:var(--accent);padding:.6rem 0;overflow:hidden;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.mq-track{display:flex;gap:2.5rem;white-space:nowrap;animation:mq 30s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-item{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--iron);font-weight:700;display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.mq-item::after{content:'◆';font-size:.45rem;opacity:.6}
+
+/* SECTIONS */
+section{padding:5rem 5%}
+.sec-label{font-family:var(--font-mono);font-size:.63rem;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.sec-label::before{content:'//'}
+.sec-title{font-family:var(--font-head);font-size:clamp(2.5rem,5vw,4.5rem);text-transform:uppercase;line-height:.95;letter-spacing:.02em;margin-bottom:1rem}
+
+/* MACHINES */
+#machines{background:var(--forge)}
+.machines-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:300px 300px;gap:3px;margin-top:3rem}
+.mc{position:relative;overflow:hidden;cursor:pointer}
+.mc.tall{grid-row:span 2}
+.mc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,filter .6s ease;filter:grayscale(30%) brightness(.8)}
+.mc:hover img{transform:scale(1.06);filter:grayscale(0%) brightness(.9)}
+.mc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,16,.92) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem}
+.mc-tag{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:.3rem}
+.mc-name{font-family:var(--font-head);font-size:1.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--white);line-height:1}
+.mc-org{font-family:var(--font-ui);font-size:.72rem;color:var(--chrome);margin-top:.3rem;font-weight:500}
+.mc-corner{position:absolute;top:1rem;right:1rem;width:22px;height:22px;border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);opacity:0;transition:opacity .3s}
+.mc:hover .mc-corner{opacity:1}
+
+.detail-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:1px}
+.dc{background:var(--steel);padding:1.75rem 1.5rem;position:relative;overflow:hidden}
+.dc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.dc:hover::before{transform:scaleX(1)}
+.dc-num{font-family:var(--font-mono);font-size:.62rem;color:rgba(240,168,48,.28);letter-spacing:.1em;margin-bottom:.5rem}
+.dc h3{font-family:var(--font-head);font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+.dc p{font-size:.8rem;color:var(--chrome);line-height:1.6;font-weight:400}
+
+/* CASE STUDIES */
+#cases{background:var(--iron)}
+.cases-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:3rem}
+.cc{position:relative;overflow:hidden;cursor:pointer}
+.cc img{width:100%;height:280px;object-fit:cover;display:block;filter:grayscale(55%) brightness(.65);transition:filter .5s,transform .5s}
+.cc:hover img{filter:grayscale(15%) brightness(.82);transform:scale(1.04)}
+.cc-body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem 1.5rem;background:linear-gradient(to top,rgba(13,13,16,.96) 30%,rgba(13,13,16,.08) 100%)}
+.cc-num{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;color:var(--accent);margin-bottom:.5rem}
+.cc-title{font-family:var(--font-head);font-size:1.55rem;letter-spacing:.03em;text-transform:uppercase;color:var(--white);line-height:1.05;margin-bottom:.5rem}
+.cc-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.75rem}
+.cc-pill{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(240,168,48,.32);color:var(--accent);padding:.18rem .5rem}
+.cc-stat{font-family:var(--font-head);font-size:2.2rem;color:var(--accent);line-height:1;display:block}
+.cc-stat-l{font-family:var(--font-mono);font-size:.58rem;color:var(--chrome);letter-spacing:.1em;text-transform:uppercase}
+.cc.wide{grid-column:span 2}
+.cc.wide img{height:340px}
+
+/* SOURCING */
+#sourcing{background:var(--forge)}
+.sourcing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3rem}
+.sc{position:relative;overflow:hidden;background:var(--steel)}
+.sc img{width:100%;height:200px;object-fit:cover;filter:grayscale(50%) brightness(.55);display:block;transition:all .5s}
+.sc:hover img{filter:grayscale(10%) brightness(.72)}
+.sc-body{padding:2rem 1.75rem;position:relative}
+.sc-body::before{content:'';position:absolute;top:0;left:1.75rem;right:1.75rem;height:1px;background:linear-gradient(to right,var(--accent),transparent)}
+.sc-flag{font-size:2.8rem;margin-bottom:.75rem;display:block}
+.sc-name{font-family:var(--font-head);font-size:2.2rem;letter-spacing:.06em;text-transform:uppercase;color:var(--white);line-height:1;margin-bottom:.5rem}
+.sc-spec{font-size:.8rem;color:var(--chrome);line-height:1.6;font-weight:400;margin-bottom:1rem}
+.sc-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.stag{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(240,168,48,.09);color:var(--accent);padding:.18rem .5rem;border:1px solid rgba(240,168,48,.18)}
+
+/* PROCESS */
+#process{background:var(--iron)}
+.proc-row{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);margin-top:3rem}
+.ps{background:var(--iron);padding:2.5rem 1.75rem;position:relative}
+.ps::after{content:'→';position:absolute;right:-1px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:var(--accent);background:var(--iron);padding:.25rem 0;z-index:1}
+.ps:last-child::after{display:none}
+.ps-num{font-family:var(--font-mono);font-size:2rem;color:rgba(240,168,48,.14);line-height:1;margin-bottom:1rem}
+.ps-icon{width:30px;height:30px;margin-bottom:1rem}
+.ps-icon svg{width:100%;height:100%}
+.ps h3{font-family:var(--font-head);font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase;color:var(--white);margin-bottom:.5rem}
+.ps p{font-size:.77rem;color:var(--chrome);line-height:1.6;font-weight:400}
+
+/* WHY */
+#why{background:var(--forge);position:relative;overflow:hidden}
+.why-bg-gear{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:500px;height:500px;opacity:.04;animation:spin 60s linear infinite;pointer-events:none}
+.why-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem}
+.why-visual{position:relative}
+.why-img-frame{position:relative;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
+.why-img-frame img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(25%) brightness(.7);display:block}
+.why-img-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 80%,var(--accent) 100%);opacity:.25}
+.spec-overlay{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--iron);border:1px solid var(--accent);padding:1.5rem;width:190px}
+.spec-overlay .sl{font-family:var(--font-mono);font-size:.58rem;color:var(--chrome);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem}
+.spec-overlay .sv{font-family:var(--font-head);font-size:1.8rem;color:var(--accent)}
+.why-points{display:flex;flex-direction:column;gap:1.25rem}
+.wp{display:flex;gap:1.25rem;padding:1.25rem;border:1px solid var(--border2);transition:border-color .2s,background .2s}
+.wp:hover{border-color:rgba(240,168,48,.22);background:rgba(240,168,48,.03)}
+.wp-num{font-family:var(--font-mono);font-size:1.7rem;color:rgba(240,168,48,.18);line-height:1;min-width:2.2rem}
+.wp h4{font-family:var(--font-head);font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.25rem}
+.wp p{font-size:.8rem;color:var(--chrome);line-height:1.6;font-weight:400}
+
+/* CONTACT */
+#contact{background:var(--steel)}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3rem;align-items:start}
+.form-block{display:flex;flex-direction:column;gap:1rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fg label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--chrome)}
+.fg input,.fg select,.fg textarea{background:var(--iron);border:1px solid var(--border);color:var(--white);padding:.8rem 1rem;font-family:var(--font-ui);font-size:.9rem;font-weight:500;outline:none;transition:border-color .2s;appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg select option{background:var(--iron)}
+.fg textarea{resize:vertical;min-height:100px}
+.sub-btn{background:var(--accent);color:var(--iron);padding:1rem;font-family:var(--font-head);font-size:1.3rem;letter-spacing:.1em;border:none;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:all .2s}
+.sub-btn:hover{background:#f5b432;transform:translateY(-2px)}
+.ci-block{display:flex;flex-direction:column;gap:2rem}
+.ci{border-left:2px solid var(--accent);padding-left:1.25rem}
+.ci h4{font-family:var(--font-head);font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+.ci p{font-size:.87rem;color:var(--chrome);line-height:1.7;font-weight:400}
+.hub-map{background:var(--iron);border:1px solid var(--border);padding:1.5rem}
+.hub-title{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;color:var(--chrome);text-transform:uppercase;margin-bottom:1rem}
+.hub-row{display:flex;align-items:center;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--border2)}
+.hub-row:last-child{border-bottom:none}
+.hub-flag{font-size:1.5rem}
+.hub-country{font-family:var(--font-head);font-size:1rem;letter-spacing:.05em;text-transform:uppercase;color:var(--white)}
+.hub-cities{font-family:var(--font-mono);font-size:.58rem;color:var(--chrome);letter-spacing:.08em}
+
+footer{background:var(--iron);border-top:1px solid var(--border);padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.f-logo{font-family:var(--font-head);font-size:1.5rem;letter-spacing:.06em;color:var(--white);text-decoration:none}
+.f-logo em{color:var(--accent);font-style:normal}
+footer p{font-family:var(--font-mono);font-size:.58rem;color:var(--chrome);letter-spacing:.12em}
+.f-links{display:flex;gap:1.5rem}
+.f-links a{font-family:var(--font-mono);font-size:.58rem;color:var(--chrome);text-decoration:none;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.f-links a:hover{color:var(--accent)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .machines-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .mc.tall{grid-row:span 1}
+  .cases-grid,.sourcing-grid{grid-template-columns:1fr}
+  .cc.wide{grid-column:span 1}
+  .cc.wide img{height:280px}
+  .proc-row{grid-template-columns:1fr 1fr}
+  .ps::after{display:none}
+  .why-layout,.contact-layout{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .detail-strip{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<nav>
+  <a class="logo" href="#"><em>Mach</em>inEdge</a>
+  <ul class="nav-links">
+    <li><a href="#machines">Machines</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#sourcing">Sourcing</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Get Advisory</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Gear 1 -->
+  <svg class="gear-deco g1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8a020" stroke-width="1.2">
+      <circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="54"/><circle cx="100" cy="100" r="28"/><circle cx="100" cy="100" r="11"/>
+      <rect x="92" y="20" width="16" height="20" rx="2"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(30 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(60 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(90 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(120 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(150 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(180 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(210 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(240 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(270 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(300 100 100)"/>
+      <rect x="92" y="20" width="16" height="20" rx="2" transform="rotate(330 100 100)"/>
+      <line x1="100" y1="28" x2="100" y2="172"/><line x1="28" y1="100" x2="172" y2="100"/>
+      <line x1="50" y1="50" x2="150" y2="150"/><line x1="150" y1="50" x2="50" y2="150"/>
+    </g>
+  </svg>
+  <!-- Gear 2 -->
+  <svg class="gear-deco g2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8a020" stroke-width="1.8">
+      <circle cx="100" cy="100" r="68"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="18"/>
+      <rect x="90" y="16" width="20" height="24" rx="2"/>
+      <rect x="90" y="16" width="20" height="24" rx="2" transform="rotate(45 100 100)"/>
+      <rect x="90" y="16" width="20" height="24" rx="2" transform="rotate(90 100 100)"/>
+      <rect x="90" y="16" width="20" height="24" rx="2" transform="rotate(135 100 100)"/>
+      <rect x="90" y="16" width="20" height="24" rx="2" transform="rotate(180 100 100)"/>
+      <rect x="90" y="16" width="20" height="24" rx="2" transform="rotate(225 100 100)"/>
+      <rect x="90" y="16" width="20" height="24" rx="2" transform="rotate(270 100 100)"/>
+      <rect x="90" y="16" width="20" height="24" rx="2" transform="rotate(315 100 100)"/>
+    </g>
+  </svg>
+  <!-- Gear 3 -->
+  <svg class="gear-deco g3" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8a020" stroke-width="2">
+      <circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="16"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(0 100 100)"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(36 100 100)"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(72 100 100)"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(108 100 100)"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(144 100 100)"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(180 100 100)"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(216 100 100)"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(252 100 100)"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(288 100 100)"/>
+      <rect x="91" y="14" width="18" height="22" rx="2" transform="rotate(324 100 100)"/>
+    </g>
+  </svg>
+
+  <div class="cdeco tl"></div><div class="cdeco tr"></div>
+  <div class="cdeco bl"></div><div class="cdeco br"></div>
+
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">Global Machine Advisory &amp; Procurement</div>
+    <h1>We Source<br><span class="acc">The Right</span><br>Machine</h1>
+    <p class="hero-desc">Industrial machine advisory — procured from China, Vietnam &amp; India. End-to-end. Zero guesswork.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-gold">Start Advisory</a>
+      <a href="#cases" class="btn-ghost">View Case Studies</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">200+</div><div class="stat-l">Machines Procured</div></div>
+      <div><div class="stat-n">3</div><div class="stat-l">Source Countries</div></div>
+      <div><div class="stat-n">15+</div><div class="stat-l">Industries Served</div></div>
+      <div><div class="stat-n">100%</div><div class="stat-l">Client Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <span class="mq-item">CNC Machining Centers</span><span class="mq-item">Injection Moulding</span>
+    <span class="mq-item">Packaging Lines</span><span class="mq-item">Textile Machinery</span>
+    <span class="mq-item">Food Processing</span><span class="mq-item">Metalworking Equipment</span>
+    <span class="mq-item">Press Machines</span><span class="mq-item">Laser Cutting</span>
+    <span class="mq-item">Assembly Automation</span>
+    <span class="mq-item">CNC Machining Centers</span><span class="mq-item">Injection Moulding</span>
+    <span class="mq-item">Packaging Lines</span><span class="mq-item">Textile Machinery</span>
+    <span class="mq-item">Food Processing</span><span class="mq-item">Metalworking Equipment</span>
+    <span class="mq-item">Press Machines</span><span class="mq-item">Laser Cutting</span>
+    <span class="mq-item">Assembly Automation</span>
+  </div>
+</div>
+
+<!-- MACHINES -->
+<section id="machines">
+  <div class="sec-label">What We Procure</div>
+  <div class="sec-title reveal">Machine Categories</div>
+  <div class="machines-grid reveal">
+    <div class="mc tall">
+      <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=900&q=80" alt="CNC Machine" loading="lazy">
+      <div class="mc-ov"><div class="mc-tag">Category 01</div><div class="mc-name">CNC Machining<br>Centers</div><div class="mc-org">Sourced · China / Taiwan</div></div>
+      <div class="mc-corner"></div>
+    </div>
+    <div class="mc">
+      <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&q=80" alt="Packaging Machine" loading="lazy">
+      <div class="mc-ov"><div class="mc-tag">Category 02</div><div class="mc-name">Packaging Lines</div><div class="mc-org">Sourced · China / India</div></div>
+      <div class="mc-corner"></div>
+    </div>
+    <div class="mc">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Assembly Automation" loading="lazy">
+      <div class="mc-ov"><div class="mc-tag">Category 03</div><div class="mc-name">Assembly<br>Automation</div><div class="mc-org">Sourced · China / Vietnam</div></div>
+      <div class="mc-corner"></div>
+    </div>
+    <div class="mc">
+      <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Textile Machine" loading="lazy">
+      <div class="mc-ov"><div class="mc-tag">Category 04</div><div class="mc-name">Textile &amp; Garment</div><div class="mc-org">Sourced · Vietnam / China</div></div>
+      <div class="mc-corner"></div>
+    </div>
+    <div class="mc">
+      <img src="https://images.unsplash.com/photo-1567789884554-0b844b0d4a61?w=600&q=80" alt="Food Processing" loading="lazy">
+      <div class="mc-ov"><div class="mc-tag">Category 05</div><div class="mc-name">Food Processing</div><div class="mc-org">Sourced · India / China</div></div>
+      <div class="mc-corner"></div>
+    </div>
+  </div>
+  <div class="detail-strip">
+    <div class="dc reveal"><div class="dc-num">// 001</div><h3>Metalworking</h3><p>Lathes, milling, grinding, EDM. Precision-grade from certified manufacturers.</p></div>
+    <div class="dc reveal"><div class="dc-num">// 002</div><h3>Injection Moulding</h3><p>50T–3000T. Hydraulic &amp; electric. CE-certified factories only.</p></div>
+    <div class="dc reveal"><div class="dc-num">// 003</div><h3>Laser Cutting</h3><p>Fiber &amp; CO₂ systems. Sheet metal, pipes, tubes. Jinan &amp; Shenzhen sourced.</p></div>
+    <div class="dc reveal"><div class="dc-num">// 004</div><h3>Press Machines</h3><p>Hydraulic &amp; pneumatic. Stamping &amp; forming. Custom configs available.</p></div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="sec-label">Proven Results</div>
+  <div class="sec-title reveal">Case Studies</div>
+  <div class="cases-grid reveal">
+    <div class="cc wide">
+      <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=900&q=80" alt="CNC case" loading="lazy">
+      <div class="cc-body">
+        <div class="cc-num">// CASE 01</div>
+        <div class="cc-title">Auto Parts Manufacturer<br>Pune, Maharashtra</div>
+        <div class="cc-meta"><span class="cc-pill">CNC Machining</span><span class="cc-pill">China · 4-Axis</span><span class="cc-pill">₹28L Budget</span></div>
+        <span class="cc-stat">42%</span><span class="cc-stat-l">Cost saved vs. domestic quote</span>
+      </div>
+    </div>
+    <div class="cc">
+      <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Textile case" loading="lazy">
+      <div class="cc-body">
+        <div class="cc-num">// CASE 02</div>
+        <div class="cc-title">Garment Unit<br>Tiruppur, TN</div>
+        <div class="cc-meta"><span class="cc-pill">Textile Machinery</span><span class="cc-pill">Vietnam</span></div>
+        <span class="cc-stat">18 days</span><span class="cc-stat-l">Factory to floor delivery</span>
+      </div>
+    </div>
+    <div class="cc">
+      <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&q=80" alt="Packaging case" loading="lazy">
+      <div class="cc-body">
+        <div class="cc-num">// CASE 03</div>
+        <div class="cc-title">FMCG Packaging<br>Nashik, MH</div>
+        <div class="cc-meta"><span class="cc-pill">Packaging Line</span><span class="cc-pill">China Full Line</span></div>
+        <span class="cc-stat">3×</span><span class="cc-stat-l">Output increase post install</span>
+      </div>
+    </div>
+    <div class="cc">
+      <img src="https://images.unsplash.com/photo-1567789884554-0b844b0d4a61?w=600&q=80" alt="Food case" loading="lazy">
+      <div class="cc-body">
+        <div class="cc-num">// CASE 04</div>
+        <div class="cc-title">Food Processor<br>Kolhapur, MH</div>
+        <div class="cc-meta"><span class="cc-pill">Food Processing</span><span class="cc-pill">India Domestic</span></div>
+        <span class="cc-stat">₹12L</span><span class="cc-stat-l">Saved vs. direct import</span>
+      </div>
+    </div>
+    <div class="cc wide">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80" alt="Electronics case" loading="lazy">
+      <div class="cc-body">
+        <div class="cc-num">// CASE 05</div>
+        <div class="cc-title">Electronics Assembly Plant<br>Bengaluru, KA</div>
+        <div class="cc-meta"><span class="cc-pill">Assembly Automation</span><span class="cc-pill">China + Vietnam</span><span class="cc-pill">Multi-machine</span></div>
+        <span class="cc-stat">6 machines</span><span class="cc-stat-l">Sourced, inspected &amp; commissioned in 60 days</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCING -->
+<section id="sourcing">
+  <div class="sec-label">Where We Source</div>
+  <div class="sec-title reveal">Procurement Network</div>
+  <div class="sourcing-grid reveal">
+    <div class="sc">
+      <img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=800&q=80" alt="China factory" loading="lazy">
+      <div class="sc-body">
+        <span class="sc-flag">🇨🇳</span>
+        <div class="sc-name">China</div>
+        <p class="sc-spec">World's largest base. Unmatched variety, volume, and price-to-performance across all categories.</p>
+        <div class="sc-tags"><span class="stag">CNC</span><span class="stag">Packaging</span><span class="stag">Moulding</span><span class="stag">Laser</span><span class="stag">Press</span></div>
+      </div>
+    </div>
+    <div class="sc">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Vietnam factory" loading="lazy">
+      <div class="sc-body">
+        <span class="sc-flag">🇻🇳</span>
+        <div class="sc-name">Vietnam</div>
+        <p class="sc-spec">Fast-growing hub. Excellent quality-cost balance for light industrial and garment machinery.</p>
+        <div class="sc-tags"><span class="stag">Garment</span><span class="stag">Food</span><span class="stag">Assembly</span><span class="stag">Light Ind.</span></div>
+      </div>
+    </div>
+    <div class="sc">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="India factory" loading="lazy">
+      <div class="sc-body">
+        <span class="sc-flag">🇮🇳</span>
+        <div class="sc-name">India</div>
+        <p class="sc-spec">Custom-build capability, shorter lead times, GST compliance. Ideal for heavy-duty &amp; agro applications.</p>
+        <div class="sc-tags"><span class="stag">Custom</span><span class="stag">Heavy Eng.</span><span class="stag">Agro</span><span class="stag">Printing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="sec-label">How It Works</div>
+  <div class="sec-title reveal">5-Step Process</div>
+  <div class="proc-row reveal">
+    <div class="ps">
+      <div class="ps-num">01</div>
+      <div class="ps-icon"><svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="11" stroke="#e8a020" stroke-width="1.5"/><path d="M9 15h12M15 9v12" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3>Requirement<br>Brief</h3>
+      <p>We map your production target, space, power, and budget.</p>
+    </div>
+    <div class="ps">
+      <div class="ps-num">02</div>
+      <div class="ps-icon"><svg viewBox="0 0 30 30" fill="none"><circle cx="12" cy="12" r="6" stroke="#e8a020" stroke-width="1.5"/><path d="m16 16 8 8" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3>Supplier<br>Shortlist</h3>
+      <p>3–5 verified manufacturers identified across our network.</p>
+    </div>
+    <div class="ps">
+      <div class="ps-num">03</div>
+      <div class="ps-icon"><svg viewBox="0 0 30 30" fill="none"><rect x="3" y="7" width="24" height="18" rx="1.5" stroke="#e8a020" stroke-width="1.5"/><path d="M3 12h24" stroke="#e8a020" stroke-width="1.5"/><path d="M8 18h5M17 18h5" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3>Advisory<br>Report</h3>
+      <p>Price, spec, lead time comparison. We recommend the best fit.</p>
+    </div>
+    <div class="ps">
+      <div class="ps-num">04</div>
+      <div class="ps-icon"><svg viewBox="0 0 30 30" fill="none"><path d="M4 24V14l7-7h8l7 7v10" stroke="#e8a020" stroke-width="1.5"/><circle cx="15" cy="19" r="4" stroke="#e8a020" stroke-width="1.5"/></svg></div>
+      <h3>Order &amp;<br>Inspection</h3>
+      <p>Factory QC audit before dispatch. CE/BIS compliance verified.</p>
+    </div>
+    <div class="ps">
+      <div class="ps-num">05</div>
+      <div class="ps-icon"><svg viewBox="0 0 30 30" fill="none"><path d="M8 12l7-7 7 7" stroke="#e8a020" stroke-width="1.5"/><path d="M15 5v16M5 27h20" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3>Delivery &amp;<br>Commissioning</h3>
+      <p>Import, customs clearance, and on-site commissioning included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <svg class="why-bg-gear" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8a020" stroke-width=".8">
+      <circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="35"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(0 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(30 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(60 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(90 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(120 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(150 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(180 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(210 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(240 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(270 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(300 100 100)"/>
+      <rect x="88" y="4" width="24" height="28" rx="2" transform="rotate(330 100 100)"/>
+    </g>
+  </svg>
+  <div class="sec-label">Our Edge</div>
+  <div class="sec-title reveal">Why MachinEdge</div>
+  <div class="why-layout reveal">
+    <div class="why-visual">
+      <div class="why-img-frame">
+        <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=700&q=80" alt="Precision machining" loading="lazy">
+      </div>
+      <div class="spec-overlay">
+        <div class="sl">Advisory Since</div><div class="sv">2012</div>
+        <div class="sl" style="margin-top:.75rem">Countries Active</div><div class="sv">3</div>
+      </div>
+    </div>
+    <div class="why-points">
+      <div class="wp"><div class="wp-num">01</div><div><h4>Independent &amp; Unbiased</h4><p>No manufacturer ties. Recommendations driven purely by your needs.</p></div></div>
+      <div class="wp"><div class="wp-num">02</div><div><h4>Real Price Intelligence</h4><p>We know actual factory-gate prices — not inflated export quotes.</p></div></div>
+      <div class="wp"><div class="wp-num">03</div><div><h4>Factory-Verified Network</h4><p>Every supplier physically visited, audited, and qualified. Zero surprises.</p></div></div>
+      <div class="wp"><div class="wp-num">04</div><div><h4>End-to-End, One Contact</h4><p>Advisory to delivery — one team. No handoffs, no hidden charges.</p></div></div>
+      <div class="wp"><div class="wp-num">05</div><div><h4>Import &amp; Compliance Ready</h4><p>GST, BIS, FSSAI, customs — every regulatory requirement managed.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Start Here</div>
+  <div class="sec-title reveal">Request Advisory</div>
+  <div class="contact-layout reveal">
+    <form class="form-block" onsubmit="handleSub(event)">
+      <div class="frow">
+        <div class="fg"><label>Your Name</label><input type="text" placeholder="Rajesh Sharma" required></div>
+        <div class="fg"><label>Company</label><input type="text" placeholder="Sharma Industries"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Email</label><input type="email" placeholder="you@company.com" required></div>
+        <div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 98765 43210"></div>
+      </div>
+      <div class="fg">
+        <label>Machine Category</label>
+        <select>
+          <option value="">Select category</option>
+          <option>CNC / Machining Center</option>
+          <option>Packaging Line</option>
+          <option>Injection Moulding</option>
+          <option>Textile / Garment</option>
+          <option>Food Processing</option>
+          <option>Laser Cutting</option>
+          <option>Press / Stamping</option>
+          <option>Assembly Automation</option>
+          <option>Other / Not Sure</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Requirement Details</label>
+        <textarea placeholder="Capacity needed, budget range, timeline, specific tech requirements..."></textarea>
+      </div>
+      <button type="submit" class="sub-btn" id="sbtn">SUBMIT ENQUIRY →</button>
+    </form>
+    <div class="ci-block">
+      <div class="ci"><h4>Email</h4><p>advisory@machinedge.in<br>enquiry@machinedge.in</p></div>
+      <div class="ci"><h4>Call / WhatsApp</h4><p>+91 98765 43210<br>Mon–Sat · 9am–7pm IST</p></div>
+      <div class="ci"><h4>Office</h4><p>Pune, Maharashtra, India<br>Pan-India &amp; International Clients</p></div>
+      <div class="hub-map">
+        <div class="hub-title">// Active Sourcing Hubs</div>
+        <div class="hub-row"><span class="hub-flag">🇨🇳</span><div><div class="hub-country">China</div><div class="hub-cities">Guangzhou · Shenzhen · Yiwu · Jinan</div></div></div>
+        <div class="hub-row"><span class="hub-flag">🇻🇳</span><div><div class="hub-country">Vietnam</div><div class="hub-cities">Ho Chi Minh City · Hanoi · Binh Duong</div></div></div>
+        <div class="hub-row"><span class="hub-flag">🇮🇳</span><div><div class="hub-country">India</div><div class="hub-cities">Pune · Coimbatore · Rajkot · Ludhiana</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="f-logo" href="#"><em>Mach</em>inEdge Advisory</a>
+  <p>© 2025 MachinEdge Advisory · All rights reserved</p>
+  <div class="f-links"><a href="#machines">Machines</a><a href="#cases">Cases</a><a href="#sourcing">Sourcing</a><a href="#contact">Contact</a></div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{curR.style.left=e.clientX+'px';curR.style.top=e.clientY+'px'},80);
+});
+document.querySelectorAll('a,button,.mc,.cc,.sc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{curR.style.transform='translate(-50%,-50%) scale(2.2)';curR.style.borderColor='var(--accent)'});
+  el.addEventListener('mouseleave',()=>{curR.style.transform='translate(-50%,-50%) scale(1)';curR.style.borderColor='rgba(240,168,48,0.5)'});
+});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.dc,.wp,.ps').forEach((el,i)=>{el.style.transitionDelay=(i*.07)+'s';el.classList.add('reveal');obs.observe(el)});
+function handleSub(e){e.preventDefault();const b=document.getElementById('sbtn');b.textContent='✓ RECEIVED — WE\'LL CONTACT YOU SHORTLY';b.style.background='#1a7a40';b.style.cursor='default'}
+</script>
+</body>
+</html>
